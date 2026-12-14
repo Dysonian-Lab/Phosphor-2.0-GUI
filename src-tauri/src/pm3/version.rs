@@ -191,6 +191,18 @@ fn parse_model(output: &str) -> String {
 mod tests {
     use super::*;
 
+    /// Spinner-glued output: a carriage return joins the client version line to
+    /// the OS version line with no newline between them. OS_VERSION_RE must
+    /// still recover the OS version and report a match.
+    #[test]
+    fn spinner_cr_joined_os_version_parses() {
+        let raw = include_str!("fixtures/spinner_then_version.txt");
+        let info = parse_detailed_hw_version(raw);
+        assert_eq!(info.client_version, "Iceman/master/v4.23346");
+        assert_eq!(info.os_version, "Iceman/master/v4.23346");
+        assert!(info.versions_match);
+    }
+
     const SAMPLE_HW_VERSION: &str = r#"
  [ Proxmark3 RFID instrument ]
 

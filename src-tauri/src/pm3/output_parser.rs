@@ -12,7 +12,12 @@ static ANSI_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\x1b\[[0-9;]*[mGKHJ]").expect("bad ansi regex"));
 
 pub fn strip_ansi(input: &str) -> String {
-    ANSI_RE.replace_all(input, "").to_string()
+    let without_ansi = ANSI_RE.replace_all(input, "").to_string();
+    // Normalize line endings: treat a lone carriage return (PM3 INPLACE spinner
+    // output, "\r<spinner> <text>" with no newline) as a line break, so
+    // line-anchored parsers (STANDALONE_RAW_RE, OS_VERSION_RE, ...) see the
+    // following output on its own line. "\r\n" is collapsed to a single "\n".
+    without_ansi.replace("\r\n", "\n").replace('\r', "\n")
 }
 
 // ---------------------------------------------------------------------------
@@ -2151,6 +2156,18 @@ mod tests {
     use super::*;
     use crate::cards::types::CardType;
     use crate::pm3::command_builder::build_clone_command;
+
+    /// Spinner-glued output: a carriage return joins the spinner line to the
+    /// following raw line with no newline between them. The parser must still
+    /// recover the raw hex.
+    #[test]
+    fn spinner_cr_joined_raw_parses() {
+        let raw = include_str!("fixtures/spinner_then_raw.txt");
+        let result = parse_lf_search(raw);
+        assert!(result.is_some(), "CR-joined spinner+raw must parse");
+        let (_, data) = result.unwrap();
+        assert_eq!(data.raw, "200078BE5E1E");
+    }
 
     /// Parses a REAL capture from the user's card on COM19 (2026-10-01 15:23),
     /// written to a file by the actual proxmark3 client. This is the ground
