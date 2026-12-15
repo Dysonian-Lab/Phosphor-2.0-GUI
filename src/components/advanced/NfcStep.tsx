@@ -4,7 +4,6 @@ import { useState } from 'react';
 export function NfcStep({ advanced }: { advanced: ReturnType<typeof useAdvanced> }) {
   const [data, setData] = useState<string>('');
   const [output, setOutput] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const getErrorMessage = (e: any): string => {
@@ -17,7 +16,6 @@ export function NfcStep({ advanced }: { advanced: ReturnType<typeof useAdvanced>
   };
 
   const run = async (fn: () => Promise<string>, label: string) => {
-    setLoading(true);
     setError(null);
     setOutput(null);
     try {
@@ -25,8 +23,6 @@ export function NfcStep({ advanced }: { advanced: ReturnType<typeof useAdvanced>
       setOutput(`=== ${label} ===\n${result}`);
     } catch (e: any) {
       setError(getErrorMessage(e));
-    } finally {
-      setLoading(false);
     }
   };
 
