@@ -41,7 +41,7 @@ use std::sync::{Mutex, OnceLock};
 /// thing to check: an unverified locally rebuilt client fails against hardware
 /// with `Received packet frame with invalid CRC`. See `build_portable.ps1`,
 /// which refuses to package a client that does not match.
-pub const VERIFIED_CLIENT_SHA256_PREFIX: &str = "F7BA073E30F6";
+pub const VERIFIED_CLIENT_SHA256_PREFIX: &str = "99487C5C4C3D";
 
 /// Capabilities version the bundled client and firmware must both report.
 pub const REQUIRED_CAPABILITIES_VERSION: &str = "11";
