@@ -1227,17 +1227,29 @@ pub async fn detect_device(app: &AppHandle) -> Result<(String, String, String), 
     Err(AppError::DeviceNotFound)
 }
 
-/// Probe a single port with a short timeout for device detection.
-/// Uses DETECT_TIMEOUT (3s) instead of the full PM3_COMMAND_TIMEOUT (30s)
-/// so scanning 40 COM ports completes quickly.
 async fn probe_port(app: &AppHandle, port: &str) -> Result<String, AppError> {
-    let scope_names = pm3_scope_names();
+    // Try the bundled client beside the GUI first (portable layout), mirroring
+    // try_sidecar_silent (connection.rs:1583) and spawn_pm3 (connection.rs:982),
+    // then fall back to the registered PATH/installed locations.
+    let mut candidates_to_try: Vec<String> = Vec::new();
+    if let Some(exe_path) = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.join("proxmark3.exe")))
+    {
+        if exe_path.is_file() {
+            candidates_to_try.push(exe_path.to_string_lossy().into_owned());
+        }
+    }
+    for scope_name in pm3_scope_names() {
+        candidates_to_try.push(scope_name.to_string());
+    }
+
     let mut first_spawn_error: Option<AppError> = None;
 
-    for scope_name in &scope_names {
+    for cmd_name in &candidates_to_try {
         let output_future = app
             .shell()
-            .command(scope_name)
+            .command(cmd_name)
             .args(["-p", port, "-f", "-c", "hw version"])
             .output();
 
