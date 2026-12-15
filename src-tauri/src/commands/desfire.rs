@@ -77,9 +77,10 @@ const AID_ONLY: &[&str] = &[
     "-a", "-v", "-n", "-t", "-k", "--kdf", "-i", "-m", "-c", "--schann", "--aid",
 ];
 
-/// `default`: no `--aid` and no `--no-auth`.
-const NEITHER: &[&str] = &[
-    "-a", "-v", "-n", "-t", "-k", "--kdf", "-i", "-m", "-c", "--schann",
+/// `default`: no `--aid` and no `--no-auth`, and at dc0110c (cmdhfmfdes.c:845)
+/// accepts neither `-a` nor `-v`.
+const DEFAULT: &[&str] = &[
+    "-n", "-t", "-k", "--kdf", "-i", "-m", "-c", "--schann",
 ];
 
 /// `createdelegateapp`: no `-n`.
@@ -179,7 +180,7 @@ const SUB_SHARED: &[(&str, &[&str])] = &[
     ("chkeysettings", AID_ONLY),
     ("clearrecfile", FULL_SHARED),
     ("createdelegateapp", NO_KEYNO),
-    ("default", NEITHER),
+    ("default", DEFAULT),
     ("deleteapp", AID_ONLY),
     ("deletefile", FULL_SHARED),
     ("formatpicc", AID_ONLY),

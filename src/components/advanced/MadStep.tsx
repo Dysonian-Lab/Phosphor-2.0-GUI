@@ -38,9 +38,9 @@ export function MadStep({ advanced }: { advanced: ReturnType<typeof useAdvanced>
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
-        <button onClick={() => run(advanced.madRead, 'read')} disabled={loading}>Read</button>
-        <button onClick={() => run(advanced.madVerify, 'verify')} disabled={loading}>Verify</button>
-        <button onClick={() => run(advanced.madDecode, 'decode')} disabled={loading}>Decode</button>
+        <button onClick={() => run(advanced.madRead, 'read')} disabled={true}>Read (not available with cap11 client)</button>
+        <button onClick={() => run(advanced.madVerify, 'verify')} disabled={true}>Verify (not available with cap11 client)</button>
+        <button onClick={() => run(advanced.madDecode, 'decode')} disabled={true}>Decode (not available with cap11 client)</button>
       </div>
 
       <div style={{ marginBottom: '12px', padding: '10px', background: 'var(--bg-tertiary)', borderRadius: '6px' }}>
@@ -50,8 +50,8 @@ export function MadStep({ advanced }: { advanced: ReturnType<typeof useAdvanced>
         <input id='mad-data' type='text' value={data} onChange={(e) => setData(e.target.value)}
           placeholder='e.g. 0001020304' style={{ width: '100%', padding: '4px' }} />
         <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
-          <button onClick={() => run(() => advanced.madWrite(data), 'write')} disabled={loading || !data}>Write</button>
-          <button onClick={() => run(() => advanced.madEncode(data), 'encode')} disabled={loading || !data}>Encode</button>
+          <button onClick={() => run(() => advanced.madWrite(data), 'write')} disabled={true}>Write (not available with cap11 client)</button>
+          <button onClick={() => run(() => advanced.madEncode(data), 'encode')} disabled={true}>Encode (not available with cap11 client)</button>
         </div>
       </div>
 

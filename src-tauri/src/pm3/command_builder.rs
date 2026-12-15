@@ -451,8 +451,9 @@ pub fn build_clone_command(
                     return Some(build_ioprox_clone(fc_n, cn_n, vn));
                 }
             }
-            // uid already validated at top
-            Some(build_ioprox_clone_raw(uid))
+            // No raw fallback: dc0110c `lf io clone` requires --vn --fc --cn
+            // (cmdlfio.c:288); --raw is not accepted. Do not invent values.
+            None
         }
 
         CardType::AWID => {
@@ -476,15 +477,9 @@ pub fn build_clone_command(
                     return Some(build_fdxb_clone(cc, nid));
                 }
             }
-            // Fallback to raw (validated) then uid (already validated at top)
-            if let Some(raw) = decoded
-                .get("raw")
-                .filter(|r| validate_hex(r, "raw").is_ok())
-            {
-                Some(build_fdxb_clone_raw(raw))
-            } else {
-                Some(build_fdxb_clone_raw(uid))
-            }
+            // No raw fallback: dc0110c `lf fdxb clone` requires --country/-c
+            // and --national/-n (cmdlffdxb.c:722); --raw is not accepted.
+            None
         }
 
         CardType::Paradox => {

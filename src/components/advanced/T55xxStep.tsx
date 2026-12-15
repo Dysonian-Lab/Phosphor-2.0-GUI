@@ -38,7 +38,7 @@ export function T55xxStep({ advanced }: { advanced: ReturnType<typeof useAdvance
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
         <button onClick={() => run(advanced.lfT55xxSetConfig, 'set config')} disabled={loading}>Set config</button>
         <button onClick={() => run(advanced.lfT55xxChkPwds, 'chk pwds')} disabled={loading}>Chk pwds</button>
-        <button onClick={() => run(advanced.lfT55xxDangerraw, 'dangerraw')} disabled={loading}>Dangerraw</button>
+        <button onClick={() => run(advanced.lfT55xxDangerraw, 'dangerraw')} disabled={true}>Dangerraw (not available with cap11 client)</button>
         <button onClick={() => run(advanced.lfT55xxWakeup, 'wakeup')} disabled={loading}>Wakeup</button>
       </div>
       {error && (<div style={{ color: 'var(--red-bright)', marginTop: '12px' }}>Error: {error}</div>)}

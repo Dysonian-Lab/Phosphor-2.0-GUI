@@ -52,11 +52,14 @@ export function IclassSeStep({ advanced }: { advanced: ReturnType<typeof useAdva
         </button>
       </div>
 
-      {/* v4.23346: legbrute key recovery */}
+      {/* v4.23346: legbrute key recovery (disabled: missing required --epurse --macs1 --macs2 --pk) */}
       <div style={{ marginBottom: '12px' }}>
-        <button onClick={() => run(advanced.iclassLegbrute, 'legbrute')} disabled={loading}>
+        <button onClick={() => run(advanced.iclassLegbrute, 'legbrute')} disabled={true}>
           Legbrute (key recovery)
         </button>
+        <span style={{ color: 'var(--text-secondary)', fontSize: '12px', marginLeft: '8px' }}>
+          Not available with cap11 client.
+        </span>
       </div>
 
       {error && (<div style={{ color: 'var(--red-bright)', marginTop: '12px' }}>Error: {error}</div>)}

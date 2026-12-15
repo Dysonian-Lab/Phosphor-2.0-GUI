@@ -42,9 +42,11 @@ export function NfcStep({ advanced }: { advanced: ReturnType<typeof useAdvanced>
         </label>
         <input id='nfc-data' type='text' value={data} onChange={(e) => setData(e.target.value)}
           placeholder='e.g. Hello or hex 48656c6c6f' style={{ width: '100%', padding: '4px' }} />
-        <button onClick={() => run(() => advanced.nfcEncode(data), 'encode')} disabled={loading || !data}
-          style={{ marginTop: '6px' }}>Encode</button>
+        <button onClick={() => run(() => advanced.nfcEncode(data), 'encode')} disabled={true}>Encode</button>
       </div>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '12px', marginTop: '6px' }}>
+        Not available with cap11 client (nfc encode -d is rejected; needs --uri/--text/--tlv).
+      </p>
       {error && (<div style={{ color: 'var(--red-bright)', marginTop: '12px' }}>Error: {error}</div>)}
       {output && (
         <div style={{ marginTop: '16px', fontFamily: 'var(--font-mono)', whiteSpace: 'pre-wrap', background: 'var(--bg-tertiary)', padding: '12px', borderRadius: '6px' }}>
